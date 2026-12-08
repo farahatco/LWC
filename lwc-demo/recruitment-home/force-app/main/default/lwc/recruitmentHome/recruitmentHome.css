@@ -1,10 +1,291 @@
-.rh-home {
-    padding: 0.75rem;
-    border-radius: 0.25rem;
-    background: #b0c4df; /* light blue page background, like the screenshot */
+/* =====================================================================
+   recruitmentHome.css
+   All styles for the dashboard. Every class starts with "rh-" so it
+   never clashes with Salesforce's own styles.
+   ===================================================================== */
+
+/* ---------- Whole page ---------- */
+.rh-page {
+    padding: 12px;
+    background-color: #b0c4df;   /* light blue background */
+    font-size: 13px;
 }
 
-/* Space between cards in a column */
+/* All links: blue, no underline */
+.rh-page a {
+    color: #0b5cab;
+    text-decoration: none;
+}
+
+/* ---------- 1. Purple header ---------- */
+.rh-header {
+    display: flex;                  /* put children side by side */
+    flex-wrap: wrap;                /* go to next line if no space */
+    justify-content: space-between; /* greeting left, tiles right */
+    align-items: center;
+    padding: 16px 20px;
+    border-radius: 4px;
+    background-color: #5b2c8c;      /* purple */
+    color: white;
+}
+
+.rh-header-title {
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.rh-header-subtitle {
+    margin-top: 4px;
+}
+
+.rh-tiles {
+    display: flex;
+    gap: 10px;                      /* space between tiles */
+}
+
+.rh-tile {
+    width: 115px;
+    padding: 8px;
+    border-radius: 4px;
+    background-color: #7a52a3;      /* lighter purple */
+    text-align: center;
+}
+
+.rh-tile-number {
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.rh-tile-text {
+    font-size: 11px;
+}
+
+/* Red tiles: white background, red text */
+.rh-tile-red {
+    background-color: white;
+    color: #c23934;
+}
+
+/* ---------- 2. Three columns ---------- */
+.rh-columns {
+    display: flex;
+    gap: 12px;
+    margin-top: 12px;
+}
+
+.rh-column-left {
+    width: 25%;
+}
+
+.rh-column-middle {
+    width: 42%;
+}
+
+.rh-column-right {
+    width: 33%;
+}
+
+/* ---------- White cards ---------- */
 .rh-card {
-    margin-bottom: 0.75rem;
+    margin-bottom: 12px;
+    padding: 12px;
+    border-radius: 4px;
+    background-color: white;
+}
+
+.rh-card-title {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* Small blue link on the right of a card title ("View all", "Open dashboard") */
+.rh-title-link {
+    font-size: 13px;
+    font-weight: normal;
+    color: #0b5cab;
+}
+
+/* ---------- Quick Actions buttons ---------- */
+.rh-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.rh-button {
+    width: 48%;                     /* 2 buttons per row */
+    padding: 12px 4px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    background-color: white;
+    color: #0b5cab;
+    cursor: pointer;
+}
+
+.rh-button:hover {
+    background-color: #f3f3f3;
+}
+
+.rh-button-wide {
+    width: 100%;                    /* last button takes the full row */
+}
+
+/* ---------- Simple list rows (list views, links, announcements) ---------- */
+.rh-list-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+.rh-list-row-block {
+    padding: 6px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* Grey round number on the right of a list view */
+.rh-count {
+    padding: 0 8px;
+    border-radius: 10px;
+    background-color: #ecebea;
+    font-size: 12px;
+}
+
+/* ---------- Action Items table ---------- */
+.rh-table {
+    width: 100%;
+    font-size: 13px;
+}
+
+.rh-table th {
+    padding: 6px 4px;
+    border-bottom: 1px solid #e5e5e5;
+    color: #706e6b;
+    font-size: 11px;
+    text-align: left;
+}
+
+.rh-table td {
+    padding: 8px 4px;
+    border-bottom: 1px solid #e5e5e5;
+    vertical-align: top;
+    white-space: nowrap;            /* keep "34 d" etc. on one line */
+}
+
+/* The "Why it's here" column (3rd) is allowed to wrap */
+.rh-table td:nth-child(3) {
+    white-space: normal;
+}
+
+.rh-name {
+    color: #0b5cab;
+}
+
+.rh-small-button {
+    padding: 2px 8px;
+    border: 1px solid #c9c9c9;
+    border-radius: 4px;
+    background-color: white;
+    color: #0b5cab;
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;            /* keep button text on one line */
+}
+
+/* ---------- Coloured pills ("No contact", "Missing", ...) ---------- */
+.rh-pill {
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 12px;
+}
+
+.rh-pill-red {
+    background-color: #fde8e8;
+    color: #c23934;
+}
+
+.rh-pill-orange {
+    background-color: #fdf1e1;
+    color: #a96404;
+}
+
+.rh-pill-purple {
+    background-color: #efe6f7;
+    color: #5b2c8c;
+}
+
+.rh-pill-green {
+    background-color: #e3f3e6;
+    color: #2e844a;
+}
+
+.rh-pill-blue {
+    background-color: #e5f1fb;
+    color: #0b5cab;
+}
+
+/* ---------- My Funnel ---------- */
+.rh-funnel {
+    display: flex;
+    gap: 24px;
+}
+
+.rh-funnel-half {
+    width: 50%;
+}
+
+.rh-funnel-line {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+}
+
+/* Grey track behind each bar */
+.rh-bar-background {
+    height: 8px;
+    margin-top: 4px;
+    border-radius: 4px;
+    background-color: #ecebea;
+}
+
+.rh-bar-purple {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #5b2c8c;
+}
+
+.rh-bar-green {
+    height: 8px;
+    border-radius: 4px;
+    background-color: #2e844a;
+}
+
+/* ---------- My Tasks ---------- */
+.rh-task {
+    display: flex;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid #e5e5e5;
+}
+
+/* ---------- Upcoming Events ---------- */
+.rh-event {
+    display: flex;
+    gap: 16px;
+    padding: 8px 0;
+}
+
+.rh-event-when {
+    width: 50px;
+    font-weight: bold;
+}
+
+/* ---------- Grey small text (used everywhere) ---------- */
+.rh-grey {
+    margin-top: 2px;
+    color: #706e6b;
+    font-size: 12px;
 }

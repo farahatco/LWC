@@ -2,16 +2,6 @@
 <Package xmlns="http://soap.sforce.com/2006/04/metadata">
     <types>
         <members>recruitmentHome</members>
-        <members>recruitmentSampleData</members>
-        <members>rhActionItems</members>
-        <members>rhAnnouncements</members>
-        <members>rhEvents</members>
-        <members>rhFunnel</members>
-        <members>rhHelpfulLinks</members>
-        <members>rhKpiBanner</members>
-        <members>rhListViews</members>
-        <members>rhQuickActions</members>
-        <members>rhTasks</members>
         <name>LightningComponentBundle</name>
     </types>
     <version>62.0</version>

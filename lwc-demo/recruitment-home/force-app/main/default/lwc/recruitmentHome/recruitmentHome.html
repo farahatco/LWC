@@ -1,28 +1,385 @@
+<!--
+    recruitmentHome.html
+    The whole dashboard in one file. All text and numbers are written
+    here directly. To change the demo, just change the text below.
+
+    Layout:
+      1. Purple header with 5 numbers
+      2. Three columns:
+           Left   = Quick Actions, My List Views, Helpful Links
+           Middle = Action Items, My Funnel
+           Right  = My Tasks, Upcoming Events, Announcements
+
+    Any element with onclick={handleClick} and data-label="..." shows
+    a "Demo" message when clicked (see recruitmentHome.js).
+-->
 <template>
-    <div class="rh-home">
-        <!-- 1. Header banner with KPIs -->
-        <c-rh-kpi-banner></c-rh-kpi-banner>
+    <div class="rh-page">
 
-        <!-- 3 columns on desktop, stacked on small screens -->
-        <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-top_small">
-            <!-- Left column -->
-            <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12">
-                <div class="rh-card"><c-rh-quick-actions></c-rh-quick-actions></div>
-                <div class="rh-card"><c-rh-list-views></c-rh-list-views></div>
-                <div class="rh-card"><c-rh-helpful-links></c-rh-helpful-links></div>
+        <!-- ============================================================
+             1. PURPLE HEADER
+             ============================================================ -->
+        <div class="rh-header">
+
+            <!-- Left side: greeting -->
+            <div>
+                <div class="rh-header-title">Good morning, Jordan 👋</div>
+                <div class="rh-header-subtitle">
+                    Territory: North Texas · Graduate Domestic &nbsp;|&nbsp; Fall 2027 cutoff in <b>18 days</b>
+                </div>
             </div>
 
-            <!-- Middle column -->
-            <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
-                <div class="rh-card"><c-rh-action-items></c-rh-action-items></div>
-                <div class="rh-card"><c-rh-funnel></c-rh-funnel></div>
+            <!-- Right side: 5 number tiles -->
+            <div class="rh-tiles">
+                <div class="rh-tile">
+                    <div class="rh-tile-number">42</div>
+                    <div class="rh-tile-text">New leads (7 days)</div>
+                </div>
+                <div class="rh-tile rh-tile-red">
+                    <div class="rh-tile-number">17</div>
+                    <div class="rh-tile-text">Leads not contacted &gt; 48 hrs</div>
+                </div>
+                <div class="rh-tile">
+                    <div class="rh-tile-number">63</div>
+                    <div class="rh-tile-text">Apps awaiting docs</div>
+                </div>
+                <div class="rh-tile rh-tile-red">
+                    <div class="rh-tile-number">9</div>
+                    <div class="rh-tile-text">Stale &gt; 30 days</div>
+                </div>
+                <div class="rh-tile">
+                    <div class="rh-tile-number">12</div>
+                    <div class="rh-tile-text">Tasks due today</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ============================================================
+             2. THREE COLUMNS
+             ============================================================ -->
+        <div class="rh-columns">
+
+            <!-- ======================== LEFT COLUMN ======================== -->
+            <div class="rh-column-left">
+
+                <!-- ---------- Quick Actions ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">⚡ Quick Actions</div>
+                    <div class="rh-buttons">
+                        <button class="rh-button" data-label="New Lead" onclick={handleClick}>
+                            <lightning-icon icon-name="utility:user" size="small"></lightning-icon>
+                            <div>New Lead</div>
+                        </button>
+                        <button class="rh-button" data-label="Send Email" onclick={handleClick}>
+                            <lightning-icon icon-name="utility:email" size="small"></lightning-icon>
+                            <div>Send Email</div>
+                        </button>
+                        <button class="rh-button" data-label="Schedule Visit" onclick={handleClick}>
+                            <lightning-icon icon-name="utility:event" size="small"></lightning-icon>
+                            <div>Schedule Visit</div>
+                        </button>
+                        <button class="rh-button" data-label="Request Missing Docs" onclick={handleClick}>
+                            <lightning-icon icon-name="utility:file" size="small"></lightning-icon>
+                            <div>Request Missing Docs</div>
+                        </button>
+                        <button class="rh-button rh-button-wide" data-label="Register for Event" onclick={handleClick}>
+                            <lightning-icon icon-name="utility:education" size="small"></lightning-icon>
+                            <div>Register for Event</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- ---------- My List Views ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">☰ My List Views</div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="My Open Leads" onclick={handleClick}>My Open Leads</a>
+                        <span class="rh-count">214</span>
+                    </div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="Hot Leads – Inquired this Week" onclick={handleClick}>Hot Leads – Inquired this Week</a>
+                        <span class="rh-count">42</span>
+                    </div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="Apps Started, Not Submitted" onclick={handleClick}>Apps Started, Not Submitted</a>
+                        <span class="rh-count">28</span>
+                    </div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="Submitted – Awaiting Documents" onclick={handleClick}>Submitted – Awaiting Documents</a>
+                        <span class="rh-count">63</span>
+                    </div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="Complete – Awaiting Decision" onclick={handleClick}>Complete – Awaiting Decision</a>
+                        <span class="rh-count">19</span>
+                    </div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="Admitted – Not Yet Deposited" onclick={handleClick}>Admitted – Not Yet Deposited</a>
+                        <span class="rh-count">11</span>
+                    </div>
+                    <div class="rh-list-row">
+                        <a href="#" data-label="Event RSVPs – Next 14 Days" onclick={handleClick}>Event RSVPs – Next 14 Days</a>
+                        <span class="rh-count">36</span>
+                    </div>
+                </div>
+
+                <!-- ---------- Helpful Links ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">🔗 Helpful Links</div>
+                    <!-- Replace href="#" with the real web address of each link -->
+                    <div class="rh-list-row"><a href="#" target="_blank">Lead Import Tool (LeadsManagement)</a></div>
+                    <div class="rh-list-row"><a href="#" target="_blank">Grad App Lead Time &amp; Staffing</a></div>
+                    <div class="rh-list-row"><a href="#" target="_blank">Territory &amp; ZIP Assignments</a></div>
+                    <div class="rh-list-row"><a href="#" target="_blank">Program Deadlines Calendar</a></div>
+                    <div class="rh-list-row"><a href="#" target="_blank">Counselor Playbook / KB</a></div>
+                </div>
             </div>
 
-            <!-- Right column -->
-            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
-                <div class="rh-card"><c-rh-tasks></c-rh-tasks></div>
-                <div class="rh-card"><c-rh-events></c-rh-events></div>
-                <div class="rh-card"><c-rh-announcements></c-rh-announcements></div>
+            <!-- ======================== MIDDLE COLUMN ======================== -->
+            <div class="rh-column-middle">
+
+                <!-- ---------- Action Items ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">
+                        ❗ Action Items – Prioritized for You
+                        <a href="#" class="rh-title-link" data-label="View all" onclick={handleClick}>View all (38)</a>
+                    </div>
+
+                    <!-- lightning-tabset = tabs. Each lightning-tab is one tab. -->
+                    <lightning-tabset>
+
+                        <!-- Tab 1 -->
+                        <lightning-tab label="Needs Follow-up (17)">
+                            <table class="rh-table">
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>PROGRAM</th>
+                                    <th>WHY IT'S HERE</th>
+                                    <th>AGE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Maria Gonzalez</div><div class="rh-grey">Lead · EAB Inquiry</div></td>
+                                    <td>MS Nursing</td>
+                                    <td><span class="rh-pill rh-pill-red">No contact</span> Inquired, never reached</td>
+                                    <td>4 d</td>
+                                    <td><button class="rh-small-button" data-label="Email Maria Gonzalez" onclick={handleClick}>✉ Email</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">David Chen</div><div class="rh-grey">Applicant</div></td>
+                                    <td>MBA</td>
+                                    <td><span class="rh-pill rh-pill-orange">Missing</span> Transcript ×2, Recommendation</td>
+                                    <td>34 d</td>
+                                    <td><button class="rh-small-button" data-label="Nudge David Chen" onclick={handleClick}>✉ Nudge</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Aisha Patel</div><div class="rh-grey">Applicant</div></td>
+                                    <td>MS Kinesiology</td>
+                                    <td><span class="rh-pill rh-pill-orange">Started</span> App 80% done, deadline in 18 d</td>
+                                    <td>9 d</td>
+                                    <td><button class="rh-small-button" data-label="Remind Aisha Patel" onclick={handleClick}>✉ Remind</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Liam O'Brien</div><div class="rh-grey">Applicant · Intl</div></td>
+                                    <td>MS Data Science</td>
+                                    <td><span class="rh-pill rh-pill-orange">Missing</span> Foreign credential eval</td>
+                                    <td>27 d</td>
+                                    <td><button class="rh-small-button" data-label="Request docs from Liam O'Brien" onclick={handleClick}>📄 Request</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Grace Kim</div><div class="rh-grey">Admit</div></td>
+                                    <td>MEd Counseling</td>
+                                    <td><span class="rh-pill rh-pill-purple">Yield</span> Admitted, no deposit</td>
+                                    <td>12 d</td>
+                                    <td><button class="rh-small-button" data-label="Email Grace Kim" onclick={handleClick}>✉ Email</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Noah Williams</div><div class="rh-grey">Lead · Event</div></td>
+                                    <td>MS Nutrition</td>
+                                    <td><span class="rh-pill rh-pill-green">Hot</span> Attended open house yesterday</td>
+                                    <td>1 d</td>
+                                    <td><button class="rh-small-button" data-label="Follow up with Noah Williams" onclick={handleClick}>✉ Follow up</button></td>
+                                </tr>
+                            </table>
+                        </lightning-tab>
+
+                        <!-- Tab 2 -->
+                        <lightning-tab label="Missing Docs (63)">
+                            <table class="rh-table">
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>PROGRAM</th>
+                                    <th>WHY IT'S HERE</th>
+                                    <th>AGE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Sofia Martinez</div><div class="rh-grey">Applicant</div></td>
+                                    <td>MS Nursing</td>
+                                    <td><span class="rh-pill rh-pill-orange">Missing</span> Resume, Recommendation</td>
+                                    <td>15 d</td>
+                                    <td><button class="rh-small-button" data-label="Request docs from Sofia Martinez" onclick={handleClick}>📄 Request</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Ethan Brooks</div><div class="rh-grey">Applicant</div></td>
+                                    <td>MBA</td>
+                                    <td><span class="rh-pill rh-pill-orange">Missing</span> GMAT scores</td>
+                                    <td>8 d</td>
+                                    <td><button class="rh-small-button" data-label="Request docs from Ethan Brooks" onclick={handleClick}>📄 Request</button></td>
+                                </tr>
+                            </table>
+                        </lightning-tab>
+
+                        <!-- Tab 3 -->
+                        <lightning-tab label="Ready to Decide (19)">
+                            <table class="rh-table">
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>PROGRAM</th>
+                                    <th>WHY IT'S HERE</th>
+                                    <th>AGE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Hannah Lee</div><div class="rh-grey">Applicant</div></td>
+                                    <td>MS Data Science</td>
+                                    <td><span class="rh-pill rh-pill-blue">Complete</span> All docs received, ready for review</td>
+                                    <td>5 d</td>
+                                    <td><button class="rh-small-button" data-label="Review Hannah Lee" onclick={handleClick}>👁 Review</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Omar Haddad</div><div class="rh-grey">Applicant · Intl</div></td>
+                                    <td>MS Kinesiology</td>
+                                    <td><span class="rh-pill rh-pill-blue">Complete</span> Interview done, awaiting committee</td>
+                                    <td>11 d</td>
+                                    <td><button class="rh-small-button" data-label="Review Omar Haddad" onclick={handleClick}>👁 Review</button></td>
+                                </tr>
+                            </table>
+                        </lightning-tab>
+
+                        <!-- Tab 4 -->
+                        <lightning-tab label="Admit Yield (11)">
+                            <table class="rh-table">
+                                <tr>
+                                    <th>NAME</th>
+                                    <th>PROGRAM</th>
+                                    <th>WHY IT'S HERE</th>
+                                    <th>AGE</th>
+                                    <th>ACTION</th>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Chloe Nguyen</div><div class="rh-grey">Admit</div></td>
+                                    <td>MS Nutrition</td>
+                                    <td><span class="rh-pill rh-pill-purple">Yield</span> Admitted, no deposit</td>
+                                    <td>20 d</td>
+                                    <td><button class="rh-small-button" data-label="Email Chloe Nguyen" onclick={handleClick}>✉ Email</button></td>
+                                </tr>
+                                <tr>
+                                    <td><div class="rh-name">Marcus Johnson</div><div class="rh-grey">Admit</div></td>
+                                    <td>MBA</td>
+                                    <td><span class="rh-pill rh-pill-purple">Yield</span> Asked about scholarship</td>
+                                    <td>6 d</td>
+                                    <td><button class="rh-small-button" data-label="Email Marcus Johnson" onclick={handleClick}>✉ Email</button></td>
+                                </tr>
+                            </table>
+                        </lightning-tab>
+                    </lightning-tabset>
+                </div>
+
+                <!-- ---------- My Funnel ---------- -->
+                <!-- Bar length = the "width" number. 100% = the longest bar. -->
+                <div class="rh-card">
+                    <div class="rh-card-title">
+                        📊 My Funnel – Fall 2027
+                        <a href="#" class="rh-title-link" data-label="Open dashboard" onclick={handleClick}>Open dashboard</a>
+                    </div>
+
+                    <div class="rh-funnel">
+                        <!-- Left half: the stages -->
+                        <div class="rh-funnel-half">
+                            <div class="rh-funnel-line"><span>Inquiries</span><b>412</b></div>
+                            <div class="rh-bar-background"><div class="rh-bar-purple" style="width: 100%"></div></div>
+
+                            <div class="rh-funnel-line"><span>Applications started</span><b>156</b></div>
+                            <div class="rh-bar-background"><div class="rh-bar-purple" style="width: 38%"></div></div>
+
+                            <div class="rh-funnel-line"><span>Submitted</span><b>118</b></div>
+                            <div class="rh-bar-background"><div class="rh-bar-purple" style="width: 29%"></div></div>
+
+                            <div class="rh-funnel-line"><span>Complete</span><b>55</b></div>
+                            <div class="rh-bar-background"><div class="rh-bar-purple" style="width: 13%"></div></div>
+
+                            <div class="rh-funnel-line"><span>Admitted</span><b>31</b></div>
+                            <div class="rh-bar-background"><div class="rh-bar-purple" style="width: 8%"></div></div>
+                        </div>
+
+                        <!-- Right half: goal and comparisons -->
+                        <div class="rh-funnel-half">
+                            <div class="rh-funnel-line"><span>Goal: 60 admits</span><b>52%</b></div>
+                            <div class="rh-bar-background"><div class="rh-bar-green" style="width: 52%"></div></div>
+
+                            <div class="rh-funnel-line"><span>Same time last year</span><b>27 admits</b></div>
+                            <div class="rh-grey">▲ +15% admits vs. last Fall at this point.</div>
+
+                            <div class="rh-funnel-line"><span>Median submit → complete</span><b>19 d</b></div>
+                            <div class="rh-grey">Top blocker in your territory: <span class="rh-pill rh-pill-orange">Transcript</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ======================== RIGHT COLUMN ======================== -->
+            <div class="rh-column-right">
+
+                <!-- ---------- My Tasks ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">✅ My Tasks <span class="rh-title-link">Today</span></div>
+                    <div class="rh-task">
+                        <input type="checkbox" />
+                        <div><div>Follow up with Maria Gonzalez</div><div class="rh-grey">Due 10:00 AM · Lead</div></div>
+                    </div>
+                    <div class="rh-task">
+                        <input type="checkbox" />
+                        <div><div>Review transcript upload – D. Chen</div><div class="rh-grey">Due today · Application</div></div>
+                    </div>
+                    <div class="rh-task">
+                        <input type="checkbox" />
+                        <div><div>Send Fall deadline reminder (bulk, 28)</div><div class="rh-grey">Due today · Campaign</div></div>
+                    </div>
+                    <div class="rh-task">
+                        <input type="checkbox" />
+                        <div><div>Prep slides for Dallas grad fair</div><div class="rh-grey">Due tomorrow</div></div>
+                    </div>
+                </div>
+
+                <!-- ---------- Upcoming Events ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">📅 Upcoming Events</div>
+                    <div class="rh-event">
+                        <div class="rh-event-when">Today<br />2:00</div>
+                        <div><div>Virtual Info Session – Nursing</div><div class="rh-grey">24 registered</div></div>
+                    </div>
+                    <div class="rh-event">
+                        <div class="rh-event-when">Thu<br />9:00</div>
+                        <div><div>Dallas Graduate Fair</div><div class="rh-grey">Booth 14 · 3 appts</div></div>
+                    </div>
+                    <div class="rh-event">
+                        <div class="rh-event-when">Sat<br />10:00</div>
+                        <div><div>Campus Open House</div><div class="rh-grey">36 RSVPs</div></div>
+                    </div>
+                </div>
+
+                <!-- ---------- Announcements ---------- -->
+                <div class="rh-card">
+                    <div class="rh-card-title">📣 Announcements</div>
+                    <div class="rh-list-row-block">
+                        <div><b>Fall 2027 priority deadline</b> moved to Mar 1.</div>
+                        <div class="rh-grey">Admissions Ops · 2 d ago</div>
+                    </div>
+                    <div class="rh-list-row-block">
+                        <div><b>New:</b> EAB inquiry file imported (1,204 leads) – check your territory.</div>
+                        <div class="rh-grey">Lead Import · Today</div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
