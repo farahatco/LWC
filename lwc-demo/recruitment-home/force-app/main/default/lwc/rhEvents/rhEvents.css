@@ -1,0 +1,15 @@
+.rh-row {
+    display: flex;
+    gap: 1rem;
+    padding: 0.5rem 0;
+}
+
+.rh-when {
+    width: 3.5rem;
+    font-weight: 700;
+}
+
+.rh-sub-text {
+    color: #706e6b;
+    font-size: 0.75rem;
+}

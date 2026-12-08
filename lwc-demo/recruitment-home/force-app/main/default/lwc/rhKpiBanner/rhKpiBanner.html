@@ -1,0 +1,23 @@
+<template>
+    <div class="rh-banner">
+        <!-- Left side: greeting -->
+        <div class="rh-greeting">
+            <h1 class="rh-greeting-title">{greeting}, {recruiter.firstName} 👋</h1>
+            <p class="rh-greeting-subtitle">
+                Territory: {recruiter.territory} · {recruiter.segment}
+                <span class="rh-divider">|</span>
+                {recruiter.term} cutoff in <b>{daysToCutoff} days</b>
+            </p>
+        </div>
+
+        <!-- Right side: KPI tiles -->
+        <div class="rh-tiles">
+            <template for:each={tiles} for:item="tile">
+                <div key={tile.key} class={tile.cssClass}>
+                    <div class="rh-tile-value">{tile.value}</div>
+                    <div class="rh-tile-label">{tile.label}</div>
+                </div>
+            </template>
+        </div>
+    </div>
+</template>

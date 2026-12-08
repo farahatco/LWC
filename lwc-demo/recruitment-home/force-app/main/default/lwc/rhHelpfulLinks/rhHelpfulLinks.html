@@ -1,0 +1,12 @@
+<template>
+    <lightning-card title="Helpful Links" icon-name="standard:link">
+        <ul class="slds-p-horizontal_small">
+            <template for:each={links} for:item="link">
+                <li key={link.id} class="rh-row">
+                    <a href={link.url} target="_blank">{link.label}</a>
+                    <lightning-icon icon-name="utility:new_window" size="xx-small"></lightning-icon>
+                </li>
+            </template>
+        </ul>
+    </lightning-card>
+</template>

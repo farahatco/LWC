@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Quick Actions" icon-name="standard:lightning_component">
+        <div class="slds-p-horizontal_small rh-actions-grid">
+            <template for:each={actions} for:item="action">
+                <button
+                    key={action.actionName}
+                    class="rh-action-button"
+                    data-action={action.actionName}
+                    data-label={action.label}
+                    onclick={handleClick}
+                >
+                    <lightning-icon icon-name={action.iconName} size="small" class="rh-action-icon"></lightning-icon>
+                    <span>{action.label}</span>
+                </button>
+            </template>
+        </div>
+    </lightning-card>
+</template>

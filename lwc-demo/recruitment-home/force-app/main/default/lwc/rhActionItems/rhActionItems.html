@@ -1,0 +1,49 @@
+<template>
+    <lightning-card title="Action Items – Prioritized for You" icon-name="standard:incident">
+        <a slot="actions" href="#" onclick={handleViewAll}>{viewAllLabel}</a>
+
+        <lightning-tabset>
+            <template for:each={tabs} for:item="tab">
+                <lightning-tab key={tab.value} label={tab.tabLabel} value={tab.value}>
+                    <table class="slds-table slds-table_cell-buffer slds-table_bordered">
+                        <thead>
+                            <tr class="slds-line-height_reset">
+                                <th scope="col">NAME</th>
+                                <th scope="col">PROGRAM</th>
+                                <th scope="col">WHY IT'S HERE</th>
+                                <th scope="col">AGE</th>
+                                <th scope="col">ACTION</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <template for:each={tab.rows} for:item="row">
+                                <tr key={row.id}>
+                                    <td>
+                                        <div class="rh-person-name">{row.name}</div>
+                                        <div class="rh-sub-text">{row.recordType}</div>
+                                    </td>
+                                    <td>{row.program}</td>
+                                    <td class="slds-cell-wrap">
+                                        <span class={row.badgeClass}>{row.badge}</span>
+                                        {row.reason}
+                                    </td>
+                                    <td>{row.ageLabel}</td>
+                                    <td>
+                                        <lightning-button
+                                            label={row.actionLabel}
+                                            icon-name={row.actionIcon}
+                                            size="small"
+                                            data-name={row.name}
+                                            data-action={row.actionLabel}
+                                            onclick={handleRowAction}
+                                        ></lightning-button>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                    </table>
+                </lightning-tab>
+            </template>
+        </lightning-tabset>
+    </lightning-card>
+</template>

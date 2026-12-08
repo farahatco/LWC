@@ -1,0 +1,29 @@
+<template>
+    <div class="rh-home">
+        <!-- 1. Header banner with KPIs -->
+        <c-rh-kpi-banner></c-rh-kpi-banner>
+
+        <!-- 3 columns on desktop, stacked on small screens -->
+        <div class="slds-grid slds-wrap slds-gutters_x-small slds-m-top_small">
+            <!-- Left column -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_3-of-12">
+                <div class="rh-card"><c-rh-quick-actions></c-rh-quick-actions></div>
+                <div class="rh-card"><c-rh-list-views></c-rh-list-views></div>
+                <div class="rh-card"><c-rh-helpful-links></c-rh-helpful-links></div>
+            </div>
+
+            <!-- Middle column -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_5-of-12">
+                <div class="rh-card"><c-rh-action-items></c-rh-action-items></div>
+                <div class="rh-card"><c-rh-funnel></c-rh-funnel></div>
+            </div>
+
+            <!-- Right column -->
+            <div class="slds-col slds-size_1-of-1 slds-large-size_4-of-12">
+                <div class="rh-card"><c-rh-tasks></c-rh-tasks></div>
+                <div class="rh-card"><c-rh-events></c-rh-events></div>
+                <div class="rh-card"><c-rh-announcements></c-rh-announcements></div>
+            </div>
+        </div>
+    </div>
+</template>

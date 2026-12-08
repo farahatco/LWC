@@ -1,0 +1,18 @@
+<template>
+    <lightning-card title="Upcoming Events" icon-name="standard:event">
+        <ul class="slds-p-horizontal_small">
+            <template for:each={events} for:item="evt">
+                <li key={evt.id} class="rh-row">
+                    <div class="rh-when">
+                        <div>{evt.dayLabel}</div>
+                        <div>{evt.timeLabel}</div>
+                    </div>
+                    <div>
+                        <div>{evt.title}</div>
+                        <div class="rh-sub-text">{evt.detail}</div>
+                    </div>
+                </li>
+            </template>
+        </ul>
+    </lightning-card>
+</template>
