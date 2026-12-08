@@ -8,6 +8,7 @@ events, announcements, helpful links). The org uses the **TargetX** package.
 
 - ✅ **Demo version** works on static sample data only (no Apex, no TargetX), so it deploys to any org.
 - ✅ Phone-call options removed (no "Log a Call", "Call" buttons are now "Email").
+- ✅ Beginner-friendly code: plain `for` loops, `if`, and `connectedCallback()`, with a comment on almost every line (the earlier "modern" version is the first git commit).
 - ✅ All custom CSS classes start with `rh-`, so they don't clash with Salesforce page styles (this fixed the broken funnel card).
 - ⏳ Waiting on: real TargetX field names, and Leads vs Contacts for inquiries (see `sample-data/DATA_MODEL.md`).
 - ⏭ Next: replace the sample data with Apex, one card at a time.

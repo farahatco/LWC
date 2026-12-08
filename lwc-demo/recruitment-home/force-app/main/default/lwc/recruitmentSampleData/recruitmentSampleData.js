@@ -12,6 +12,10 @@
  *   Later, each export is replaced by an Apex call that returns the
  *   SAME SHAPE, so the HTML of the cards does not have to change.
  *
+ * HOW TO CHANGE THE DEMO
+ *   Just edit the values below (names, numbers, labels) and deploy again.
+ *   Every list is written out in full, one item per block, on purpose.
+ *
  * HOW TO USE IN SALESFORCE
  *   Create an LWC named "recruitmentSampleData" that has only this
  *   JS file (plus its .js-meta.xml with isExposed=false).
@@ -21,13 +25,14 @@
  * ------------------------------------------------------------------
  */
 
-// Small helper: returns a date N days from today as 'YYYY-MM-DD'.
-// Using relative dates keeps the sample data "fresh" every day.
-// Negative numbers = in the past.
-function daysFromToday(days) {
-    const d = new Date();
-    d.setDate(d.getDate() + days);
-    return d.toISOString().slice(0, 10);
+// Small helper: gives the date N days from today, as text 'YYYY-MM-DD'.
+// Example: if today is 2026-12-08, daysFromToday(18) gives '2026-12-26'.
+// We use it so the sample dates are always "fresh", whatever day you run the demo.
+function daysFromToday(numberOfDays) {
+    let date = new Date();                          // today
+    date.setDate(date.getDate() + numberOfDays);    // move forward (or back if negative)
+    let text = date.toISOString();                  // e.g. '2026-12-26T10:15:00.000Z'
+    return text.substring(0, 10);                   // keep only '2026-12-26'
 }
 
 /* ================================================================

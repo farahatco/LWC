@@ -1,31 +1,72 @@
-/**
- * rhTasks
- * Checklist of today's tasks. Ticking a task crosses it out.
- * DEMO VERSION: ticks are only kept on screen, nothing is saved.
- */
+// =====================================================================
+// rhTasks.js
+// "My Tasks": a checklist. Ticking a task crosses it out.
+// DEMO: the ticks are only on screen, nothing is saved.
+// =====================================================================
+
 import { LightningElement } from 'lwc';
 import { tasks } from 'c/recruitmentSampleData';
 
 export default class RhTasks extends LightningElement {
-    // Copy the sample tasks so we can change isDone on screen.
-    taskList = tasks.map((task) => ({ ...task }));
+    // The list the HTML shows.
+    taskList = [];
 
-    // Add display text and CSS class to each task.
-    get displayTasks() {
-        return this.taskList.map((task) => ({
-            ...task,
-            subtitle: task.relatedTo ? `${task.dueLabel} · ${task.relatedTo}` : task.dueLabel,
-            subjectClass: task.isDone ? 'rh-subject rh-subject_done' : 'rh-subject'
-        }));
+    // Runs one time when the card is shown.
+    connectedCallback() {
+        let newList = [];                                        // empty list to fill
+        for (let i = 0; i < tasks.length; i++) {
+            let task = tasks[i];                                 // current task from the data
+
+            // Grey line under the task, e.g. "Due today · Application".
+            // Some tasks have no "relatedTo", then we only show the due text.
+            let subtitle = task.dueLabel;
+            if (task.relatedTo !== '') {
+                subtitle = task.dueLabel + ' · ' + task.relatedTo;
+            }
+
+            newList.push({
+                id: task.id,                                     // unique id
+                subject: task.subject,                           // "Review transcript upload – D. Chen"
+                subtitle: subtitle,                              // grey line
+                isDone: false,                                   // not ticked yet
+                subjectClass: 'rh-subject'                       // normal text style
+            });
+        }
+        this.taskList = newList;                                 // save the list
     }
 
+    // Runs when a checkbox is ticked or unticked.
     handleToggle(event) {
-        const taskId = event.target.dataset.id;
-        const checked = event.target.checked;
+        let clickedId = event.target.dataset.id;                 // which task (from data-id)
+        let isChecked = event.target.checked;                    // true = ticked
 
-        // Replace the list so the template re-renders.
-        this.taskList = this.taskList.map((task) =>
-            task.id === taskId ? { ...task, isDone: checked } : task
-        );
+        // Build a NEW list. LWC only redraws the screen when the property
+        // gets a new list, so we copy every task into a new list.
+        let newList = [];
+        for (let i = 0; i < this.taskList.length; i++) {
+            let task = this.taskList[i];
+
+            // Start with the task as it is now.
+            let isDone = task.isDone;
+            // If this is the task that was clicked, use the new checkbox value.
+            if (task.id === clickedId) {
+                isDone = isChecked;
+            }
+
+            // Done tasks get the "crossed out" style.
+            let subjectClass = 'rh-subject';
+            if (isDone === true) {
+                subjectClass = 'rh-subject rh-subject_done';
+            }
+
+            newList.push({
+                id: task.id,
+                subject: task.subject,
+                subtitle: task.subtitle,
+                isDone: isDone,
+                subjectClass: subjectClass
+            });
+        }
+        this.taskList = newList;                                 // screen redraws here
     }
 }

@@ -3,7 +3,7 @@
         <span slot="actions" class="rh-filter-label">Today</span>
 
         <ul class="slds-p-horizontal_small">
-            <template for:each={displayTasks} for:item="task">
+            <template for:each={taskList} for:item="task">
                 <li key={task.id} class="rh-row">
                     <input
                         type="checkbox"
